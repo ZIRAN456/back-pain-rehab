@@ -134,6 +134,25 @@
     box-shadow: 0 2px 8px rgba(45, 90, 39, 0.25);
   }
 
+
+  /* 分组配色（组一同色、组二同色、组三同色）：选中为实色，未选中为浅底 */
+  .tab-btn.gA { background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; }
+  .tab-btn.gA.active { background:#2563eb; border-color:#2563eb; color:#ffffff; box-shadow:0 2px 6px rgba(37,99,235,.28); }
+  .tab-btn.gB { background:#ecfdf5; border-color:#6ee7b7; color:#047857; }
+  .tab-btn.gB.active { background:#059669; border-color:#059669; color:#ffffff; box-shadow:0 2px 6px rgba(5,150,105,.28); }
+  .tab-btn.gC { background:#f5f3ff; border-color:#c4b5fd; color:#6d28d9; }
+  .tab-btn.gC.active { background:#7c3aed; border-color:#7c3aed; color:#ffffff; box-shadow:0 2px 6px rgba(124,58,237,.28); }
+
+  .ex-pill-btn.gA { background:#eff6ff; border-color:#bfdbfe; color:#1e40af; }
+  .ex-pill-btn.gA:hover { background:#dbeafe; }
+  .ex-pill-btn.gA.active { background:#2563eb; border-color:#2563eb; color:#ffffff; box-shadow:0 2px 8px rgba(37,99,235,.30); }
+  .ex-pill-btn.gB { background:#ecfdf5; border-color:#a7f3d0; color:#065f46; }
+  .ex-pill-btn.gB:hover { background:#d1fae5; }
+  .ex-pill-btn.gB.active { background:#059669; border-color:#059669; color:#ffffff; box-shadow:0 2px 8px rgba(5,150,105,.30); }
+  .ex-pill-btn.gC { background:#f5f3ff; border-color:#ddd6fe; color:#5b21b6; }
+  .ex-pill-btn.gC:hover { background:#ede9fe; }
+  .ex-pill-btn.gC.active { background:#7c3aed; border-color:#7c3aed; color:#ffffff; box-shadow:0 2px 8px rgba(124,58,237,.30); }
+
   /* 核心工作区 (画布 + 右侧/下方要领卡) */
   .workspace {
     display: grid;
@@ -285,15 +304,15 @@
 <div class="container">
   <header>
     <h1>腰痛运动疗法临床交互指南</h1>
-    <p>精准生物力学骨骼动捕引擎 · 对侧交叉动力链 · 适应症三联分群</p>
+    <p>柔和插画示范 · 对侧交叉动力链 · 适应症三联分群</p>
   </header>
 
   <!-- 顶部轻量级分型切换器 (首屏可全览动画) -->
   <div class="indication-tabs-wrapper">
     <div class="tabs-nav">
-      <button type="button" class="tab-btn" id="tab_boxGroupA" onclick="switchGroup('boxGroupA')">1. 弯腰/久坐就疼</button>
-      <button type="button" class="tab-btn active" id="tab_boxGroupB" onclick="switchGroup('boxGroupB')">2. 起身脱力怕闪腰</button>
-      <button type="button" class="tab-btn" id="tab_boxGroupC" onclick="switchGroup('boxGroupC')">3. 久站腰酸假翘臀</button>
+      <button type="button" class="tab-btn gA" id="tab_boxGroupA" onclick="switchGroup('boxGroupA')">1. 弯腰/久坐就疼</button>
+      <button type="button" class="tab-btn gB active" id="tab_boxGroupB" onclick="switchGroup('boxGroupB')">2. 起身脱力怕闪腰</button>
+      <button type="button" class="tab-btn gC" id="tab_boxGroupC" onclick="switchGroup('boxGroupC')">3. 久站腰酸假翘臀</button>
     </div>
     
     <div class="tab-desc-row">
@@ -302,12 +321,12 @@
 
     <!-- 6个动作平铺直选按钮 (一键直达) -->
     <div class="actions-row">
-      <button type="button" class="ex-pill-btn" id="btn_prone" onclick="selectEx('prone')">俯卧伸展</button>
-      <button type="button" class="ex-pill-btn" id="btn_standing" onclick="selectEx('standing')">站立后伸</button>
-      <button type="button" class="ex-pill-btn active" id="btn_deadbug" onclick="selectEx('deadbug')">死虫式</button>
-      <button type="button" class="ex-pill-btn" id="btn_birddog" onclick="selectEx('birddog')">鸟狗式</button>
-      <button type="button" class="ex-pill-btn" id="btn_bridge" onclick="selectEx('bridge')">臀桥</button>
-      <button type="button" class="ex-pill-btn" id="btn_clamshell" onclick="selectEx('clamshell')">蚌式开合</button>
+      <button type="button" class="ex-pill-btn gA" id="btn_prone" onclick="selectEx('prone')">俯卧伸展</button>
+      <button type="button" class="ex-pill-btn gA" id="btn_standing" onclick="selectEx('standing')">站立后伸</button>
+      <button type="button" class="ex-pill-btn gB active" id="btn_deadbug" onclick="selectEx('deadbug')">死虫式</button>
+      <button type="button" class="ex-pill-btn gB" id="btn_birddog" onclick="selectEx('birddog')">鸟狗式</button>
+      <button type="button" class="ex-pill-btn gC" id="btn_bridge" onclick="selectEx('bridge')">臀桥</button>
+      <button type="button" class="ex-pill-btn gC" id="btn_clamshell" onclick="selectEx('clamshell')">蚌式开合</button>
     </div>
   </div>
 
@@ -343,7 +362,7 @@
       <div class="info-block contra-block">
         <div class="info-title">动作标准（手脚悬空绝不着地）</div>
         <div class="info-body" id="exContra">
-          【近侧臂向后延展】+【远侧下肢向前蹬出】必须全程悬空离地 5 至 10cm（绝不触地卸力！）；【远侧臂】与【近侧下肢】在空中垂直90度锁死不晃！
+          【右手（近侧）向后延展】+【左腿（远侧）向前蹬出】必须全程悬空离地 5 至 10cm（绝不触地卸力！）；【左手（远侧）】与【右腿（近侧）】在空中垂直90度锁死不晃！
         </div>
       </div>
 
@@ -421,7 +440,7 @@ const DB = {
   deadbug: {
     group: 'boxGroupB',
     name: '死虫式 Dead Bug', groupTag: '起身脱力怕闪腰型', typeTag: '核心深层安全带 · 各8次·3组',
-    contra: '【四肢悬空在空中起始】+【对侧伸展悬空离地5厘米】：近侧手往后伸、远侧腿往前蹬，悬在空中持续吃劲绝不挨地！另一只手和另一条腿在空中垂直90度锁死不晃！',
+    contra: '【四肢悬空在空中起始】+【对侧伸展悬空离地5厘米】：右手（近侧）往后伸、左腿（远侧）往前蹬，悬在空中持续吃劲绝不挨地！左手和右腿在空中垂直90度锁死不晃！',
     target: '早上洗脸刷牙微弯腰突然脱力怕闪腰；久坐站起来瞬间直不起腰，必须双手扶桌子或扶膝盖借力；平时总感觉后腰深处空落落软绵绵没有承托力量的人群。',
     cues: '躺在床上，双臂朝天垂直举起，双腿屈膝90度悬空在空中；后背下半截死死压实床面，严禁留缝隙；对侧手脚向两头伸开，悬空离地5厘米停住2秒，平稳收回。',
     warning: '手脚往外伸的时候，后腰如果离开床板反弓翘起来，说明肚子没收住、后腰在受压，必须缩短手脚伸展距离，以后腰能贴死床板为准！'
@@ -491,6 +510,22 @@ function switchGroup(groupId) {
   selectEx(GROUP_DEFAULT_EX[groupId]);
 }
 
+
+const GROUP_THEME = {
+  boxGroupA: { tab:'gA', accent:'#2563eb', soft:'#eff6ff', border:'#bfdbfe', text:'#1e40af' },
+  boxGroupB: { tab:'gB', accent:'#059669', soft:'#ecfdf5', border:'#a7f3d0', text:'#065f46' },
+  boxGroupC: { tab:'gC', accent:'#7c3aed', soft:'#f5f3ff', border:'#ddd6fe', text:'#5b21b6' }
+};
+function applyGroupTheme(groupId) {
+  const th = GROUP_THEME[groupId] || GROUP_THEME.boxGroupB;
+  const row = document.querySelector('.tab-desc-row');
+  if (row) { row.style.background = th.soft; row.style.borderColor = th.border; row.style.color = th.text; }
+  const gt = document.getElementById('exGroupTag');
+  if (gt) { gt.style.background = th.soft; gt.style.color = th.text; gt.style.border = '1px solid ' + th.border; }
+  document.querySelectorAll('.info-block').forEach(b => { b.style.borderLeftColor = th.accent; });
+  document.querySelectorAll('.info-title').forEach(el => { el.style.color = th.text; });
+}
+
 function selectEx(key) {
   if (!DB[key]) return;
   currentEx = key;
@@ -509,6 +544,7 @@ function selectEx(key) {
   });
   const descEl = document.getElementById('groupDescText');
   if (descEl && GROUP_DESCS[d.group]) descEl.innerText = GROUP_DESCS[d.group];
+  applyGroupTheme(d.group);
 
   // 3. 刷新右侧要领卡内容
   const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
@@ -586,364 +622,678 @@ function drawGlow(p, radius, colorHex, intensity) {
 }
 
 // 核心渲染循环
-function renderFrame(p) {
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, W, H);
+// ===== Redesign v2 (2026-12-23): 柔和写实插画风，六动作统一 =====
+// Virtual scene: 960x600, mat top at MAT_S=470; mapped into 800x450 canvas.
+const MAT_S = 470;
+const SC = { k: 0.80, ty: 392 - 470 * 0.80 };   // scene(0,470) -> canvas(0,392)
+const PAL = {
+  skin:'#f4c9a4', skinDk:'#d9a377', hair:'#4a382a',
+  top:'#2f8a72', short:'#2b3a42',
+  farSkin:'#eccab0', farTop:'#6fa893', farShort:'#4a5d66',
+  line:'#c94a4a', ink:'#3d4a42', soft:'#6d7f74'
+};
+const QS = new URLSearchParams(location.search);
 
-  // Background Studio Grid
-  ctx.strokeStyle = 'rgba(203, 213, 225, 0.4)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let x = 40; x < W; x += 80) { ctx.moveTo(x, 20); ctx.lineTo(x, 420); }
-  ctx.stroke();
+function sX(x){ return x * SC.k; }
+function sY(y){ return y * SC.k + SC.ty; }
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = v => Math.max(0, Math.min(255, Math.round(v + amt)));
+  return 'rgb(' + f((n>>16)&255) + ',' + f((n>>8)&255) + ',' + f(n&255) + ')';
+}
+function lerpP(a, b, t) { return { x: a.x + (b.x-a.x)*t, y: a.y + (b.y-a.y)*t }; }
 
-  // Studio Mat Line
-  const matY = 320;
-  ctx.fillStyle = '#0d9488';
-  ctx.beginPath();
-  ctx.roundRect(40, matY, W - 80, 8, 4);
-  ctx.fill();
+// One continuous tapered outline across multiple segments (no internal seams)
+function limbChain(pts, widths, fill, opt) {
+  opt = opt || {};
+  const halo = opt.halo !== false;
+  const paths = [];
+  for (let s = 0; s < pts.length - 1; s++) {
+    const p1 = pts[s], p2 = pts[s+1], wA = widths[s], wB = widths[s+1];
+    const dx = p2.x - p1.x, dy = p2.y - p1.y, L = Math.hypot(dx, dy) || 1;
+    const ux = dx/L, uy = dy/L, nx = -uy, ny = ux;
+    const P = [];
+    for (let i=0;i<=8;i++){ const a=-Math.PI/2-Math.PI*(i/8); P.push([p1.x+ux*Math.cos(a)*wA/2+nx*Math.sin(a)*wA/2, p1.y+uy*Math.cos(a)*wA/2+ny*Math.sin(a)*wA/2]); }
+    for (let j=1;j<12;j++){ const t=j/12, c=lerpP(p1,p2,t), w=(wA*(1-t)+wB*t)/2; P.push([c.x+nx*w, c.y+ny*w]); }
+    for (let i=0;i<=8;i++){ const a=Math.PI/2-Math.PI*(i/8); P.push([p2.x+ux*Math.cos(a)*wB/2+nx*Math.sin(a)*wB/2, p2.y+uy*Math.cos(a)*wB/2+ny*Math.sin(a)*wB/2]); }
+    for (let j=11;j>=1;j--){ const t=j/12, c=lerpP(p1,p2,t), w=(wA*(1-t)+wB*t)/2; P.push([c.x-nx*w, c.y-ny*w]); }
+    paths.push(P);
+  }
+  function trace() {
+    ctx.beginPath();
+    paths.forEach(P => { ctx.moveTo(P[0][0], P[0][1]); for (let k=1;k<P.length;k++) ctx.lineTo(P[k][0], P[k][1]); ctx.closePath(); });
+  }
+  if (halo) { trace(); ctx.strokeStyle = 'rgba(255,253,248,.96)'; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.stroke(); }
+  trace();
+  const ys = pts.map(q => q.y);
+  const lg = ctx.createLinearGradient(pts[0].x, Math.min(...ys), pts[pts.length-1].x, Math.max(...ys));
+  lg.addColorStop(0, shade(fill, 12)); lg.addColorStop(.5, fill); lg.addColorStop(1, shade(fill, -14));
+  ctx.fillStyle = lg; ctx.fill();
+  if (opt.outline) { trace(); ctx.strokeStyle = opt.outline; ctx.lineWidth = 1.6; ctx.stroke(); }
+}
+function handMitten(a, b, r, color, halo) {
+  const ang = Math.atan2(b.y-a.y, b.x-a.x);
+  ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(ang);
+  if (halo) { ctx.beginPath(); ctx.ellipse(r*0.35, 0, r*1.15, r*0.88, 0, 0, Math.PI*2); ctx.strokeStyle = 'rgba(255,253,248,.96)'; ctx.lineWidth = 7; ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(r*0.35, 0, r*1.15, r*0.88, 0, 0, Math.PI*2); ctx.fillStyle = color; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(r*0.25, r*0.62, r*0.45, r*0.28, 0.3, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function footFlat(x, y, color, halo) {
+  ctx.save(); ctx.translate(x + 8, y + 2);
+  if (halo) { ctx.beginPath(); ctx.ellipse(0, 0, 22, 11, 0, 0, Math.PI*2); ctx.strokeStyle = 'rgba(255,253,248,.96)'; ctx.lineWidth = 7; ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 22, 11, 0, 0, Math.PI*2); ctx.fillStyle = color; ctx.fill();
+  ctx.restore();
+}
+function footShape(a, b, s, color, halo) {
+  const ang = Math.atan2(b.y-a.y, b.x-a.x);
+  ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(ang);
+  if (halo) { ctx.beginPath(); ctx.ellipse(s*0.35, s*0.08, s*1.08, s*0.56, 0, 0, Math.PI*2); ctx.strokeStyle = 'rgba(255,253,248,.96)'; ctx.lineWidth = 7; ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(s*0.35, s*0.08, s*1.08, s*0.56, 0, 0, Math.PI*2); ctx.fillStyle = color; ctx.fill();
+  ctx.restore();
+}
+// Male stylized head (v2): short crop, no fringe, firmer jaw, thicker neck, no blush/lashes/bun.
+function _softEllipse(x, y, rx, ry, color, alpha, rot) {
+  ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fillStyle = color;
+  ctx.beginPath(); ctx.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+}
+function drawHead(mode, x, y, r) {
+  r = r || 33;
+  // canonical (px,py): face toward -x, crown toward -y, chin toward +y
+  function T(px, py) {
+    if (mode === 'up')   return { x: x + py*r, y: y + px*r };
+    if (mode === 'down') return { x: x + py*r, y: y - px*r };
+    return { x: x + px*r, y: y + py*r };
+  }
+  function smooth(pts, closed) {
+    const P = pts.map(p => T(p[0], p[1]));
+    ctx.beginPath(); ctx.moveTo(P[0].x, P[0].y);
+    for (let i = 1; i < P.length - 1; i++) {
+      const mx = (P[i].x + P[i+1].x) / 2, my = (P[i].y + P[i+1].y) / 2;
+      ctx.quadraticCurveTo(P[i].x, P[i].y, mx, my);
+    }
+    const last = P[P.length-1]; ctx.lineTo(last.x, last.y);
+    if (closed) ctx.closePath();
+  }
 
-  // On-Canvas Space Decoupling Legend
+  const hairDark = '#2b2420', hairMid = '#3a3029';
+
+  // short crop: skull cap, no bun, no fringe; hairline lifted above the neck
+  ctx.fillStyle = hairDark;
+  const hc = T(0.10, -0.20);
+  ctx.beginPath(); ctx.ellipse(hc.x, hc.y, r*1.02, r*0.66, 0, 0, Math.PI*2); ctx.fill();
+
+  // neck intentionally not drawn here: body shoulder/neck connection already supplies it
+
+  // face profile: firmer brow, straighter nose, squarer jaw
   ctx.save();
-  ctx.fillStyle = '#ffffff';
-  ctx.strokeStyle = '#e2e8f0';
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.roundRect(40, 18, 410, 34, 8);
+  const g0 = T(-0.40, -0.20);
+  const fg = ctx.createRadialGradient(g0.x, g0.y, r*0.15, x, y, r*1.35);
+  fg.addColorStop(0, '#f9dcbf'); fg.addColorStop(.6, '#f0c096'); fg.addColorStop(1, '#dc9e70');
+  ctx.fillStyle = fg;
+  smooth([
+    [-0.46, -0.96], [-0.80, -0.84], [-0.90, -0.52], [-0.93, -0.34],
+    [-1.10, -0.04], [-0.88, 0.04], [-0.91, 0.16], [-0.85, 0.25],
+    [-0.86, 0.38], [-0.80, 0.56], [-0.34, 0.86], [0.30, 0.86], [0.48, 0.46]
+  ], true);
   ctx.fill();
-  ctx.stroke();
-
-  // Near legend
-  ctx.strokeStyle = '#2d5a27'; ctx.lineWidth = 6; ctx.setLineDash([]);
-  ctx.beginPath(); ctx.moveTo(55, 35); ctx.lineTo(85, 35); ctx.stroke();
-  ctx.beginPath(); ctx.arc(70, 35, 4.5, 0, Math.PI*2); ctx.fillStyle = '#d4af37'; ctx.fill();
-  ctx.font = 'bold 12.5px sans-serif'; ctx.fillStyle = '#1e3a1e';
-  ctx.fillText('近侧 (实线深绿 · 主动)', 95, 39);
-
-  // Far legend
-  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4.5; ctx.setLineDash([4, 3]);
-  ctx.beginPath(); ctx.moveTo(255, 35); ctx.lineTo(285, 35); ctx.stroke();
-  ctx.beginPath(); ctx.arc(270, 35, 3.5, 0, Math.PI*2); ctx.fillStyle = '#94a3b8'; ctx.fill();
-  ctx.setLineDash([]);
-  ctx.fillStyle = '#64748b';
-  ctx.fillText('远侧 (虚线冷灰 · 背侧)', 295, 39);
   ctx.restore();
 
-  const cForeground = '#2d5a27';
-  const cBackground = '#8fa38d';
+  // ear (larger, plain)
+  const ear = T(0.00, 0.10);
+  _softEllipse(ear.x, ear.y, r*0.18, r*0.23, '#eab98e', 1, 0);
+  _softEllipse(ear.x, ear.y, r*0.08, r*0.12, '#c98a62', 0.65, 0);
 
-  // 1. 死虫式 (纠正力学：悬空力学 + 90度空中桌面位)
-  if (currentEx === 'deadbug') {
-    const cy = matY - 4;
-    const cx = W * 0.5;
+  // closed eye: single firm line, no lashes
+  const e1 = T(-0.72, -0.19), em = T(-0.62, -0.16), e2 = T(-0.50, -0.19);
+  ctx.save(); ctx.strokeStyle = '#342820'; ctx.lineCap = 'round';
+  ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(e1.x, e1.y); ctx.quadraticCurveTo(em.x, em.y, e2.x, e2.y); ctx.stroke();
+  // thick straight-ish brow
+  const b1 = T(-0.80, -0.34), bm = T(-0.64, -0.36), b2 = T(-0.46, -0.33);
+  ctx.strokeStyle = '#2b2420'; ctx.lineWidth = 3.6;
+  ctx.beginPath(); ctx.moveTo(b1.x, b1.y); ctx.quadraticCurveTo(bm.x, bm.y, b2.x, b2.y); ctx.stroke();
+  // neutral mouth line
+  const m1 = T(-0.90, 0.19), m2 = T(-0.78, 0.20);
+  ctx.strokeStyle = 'rgba(140,78,58,.9)'; ctx.lineWidth = 2.3;
+  ctx.beginPath(); ctx.moveTo(m1.x, m1.y); ctx.lineTo(m2.x, m2.y); ctx.stroke();
+  ctx.restore();
 
-    const shoulder = { x: cx - 60, y: cy - 6 };
-    const hip = { x: cx + 60, y: cy - 6 };
+  // 短碎发·微上梳：顶部留长向上梳起，两侧推短，额前无刘海
+  ctx.fillStyle = hairMid;
+  smooth([
+    [-0.88, -0.78], [-1.02, -1.02], [-0.80, -1.20], [-0.34, -1.28],
+    [0.20, -1.20], [0.62, -0.96], [0.86, -0.50], [0.88, -0.06],
+    [0.78, 0.06], [0.52, 0.10], [0.44, -0.02], [0.30, -0.44],
+    [-0.10, -0.66], [-0.60, -0.74], [-0.86, -0.70]
+  ], true);
+  ctx.fill();
+  // 顶部上梳的碎发尖（向后上方挑起）
+  const tufts = [
+    [[-0.94, -0.96], [-1.10, -1.16], [-0.78, -1.12]],
+    [[-0.66, -1.16], [-0.76, -1.38], [-0.44, -1.26]],
+    [[-0.30, -1.24], [-0.32, -1.46], [-0.04, -1.26]],
+    [[0.06, -1.20], [0.10, -1.40], [0.34, -1.16]]
+  ];
+  ctx.fillStyle = hairMid;
+  tufts.forEach(tf => {
+    const A = T(tf[0][0], tf[0][1]), B = T(tf[1][0], tf[1][1]), C = T(tf[2][0], tf[2][1]);
+    ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.quadraticCurveTo(B.x, B.y, C.x, C.y); ctx.closePath(); ctx.fill();
+  });
+  // 发丝纹理（向后上方梳）
+  ctx.save(); ctx.strokeStyle = hairDark; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+  const s1 = T(-0.78, -1.00), s2 = T(-0.42, -1.14), s3 = T(-0.02, -1.06);
+  ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.quadraticCurveTo(s2.x, s2.y, s3.x, s3.y); ctx.stroke();
+  const u1 = T(-0.30, -0.98), u2 = T(0.14, -1.02), u3 = T(0.50, -0.80);
+  ctx.beginPath(); ctx.moveTo(u1.x, u1.y); ctx.quadraticCurveTo(u2.x, u2.y, u3.x, u3.y); ctx.stroke();
+  const v1 = T(0.10, -0.80), v2 = T(0.42, -0.66), v3 = T(0.62, -0.36);
+  ctx.beginPath(); ctx.moveTo(v1.x, v1.y); ctx.quadraticCurveTo(v2.x, v2.y, v3.x, v3.y); ctx.stroke();
+  ctx.restore();
+  // 两侧推短：鬓角以上收薄
+  const sd = T(0.36, -0.30);
+  _softEllipse(sd.x, sd.y, r*0.26, r*0.16, hairDark, 0.35, 0);
+}
 
-    // Spine flat on mat
-    drawBone(shoulder, hip, 12, cForeground);
-
-    // Head flat on mat looking UP
-    ctx.beginPath();
-    ctx.arc(shoulder.x - 24, shoulder.y - 6, 13, 0, Math.PI * 2);
-    ctx.fillStyle = cForeground;
-    ctx.fill();
-
-    // Red Anchor line (下背死死压实垫面，严禁反弓)
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(shoulder.x + 20, cy); ctx.lineTo(hip.x - 20, cy);
+// 侧卧正对屏幕的头：头顶朝左、下巴朝右（沿身体轴），五官正对观看者；脸优先、头发只盖头顶侧
+// 侧卧正对屏幕的头：先画一张比例正确的正脸（局部坐标 u=冠-颏轴、v=面部左右轴），再整体旋转90度贴到横躺身体上。
+// 侧卧正对屏幕的头：先画一张三等分比例正确的正脸（局部 u=冠->颏, v=面部左右），再整体旋转90度贴到横躺身体上。
+// 侧卧正对屏幕的头：先画比例正确的正脸（局部 u=冠->颏 沿局部y, v=面部左右 沿局部x），再旋 -90度贴到横躺身体：冠在左、颏在右、五官正对观看者。
+// 侧卧正对屏幕的头：正脸按三等分均匀排布(发际线->眉->眼->鼻->嘴->下巴)，局部 u=冠->颏(局部y)，再旋 -90度：冠左、颏右。
+// 侧卧正对屏幕的头：正脸五官沿冠-颏轴均匀分布(发际线->眉->眼->鼻->嘴->下巴)，局部 u=冠->颏(局部y)，旋 -90度：冠左、颏右。
+function drawHeadScreen(x, y, r) {
+  r = r || 31;
+  const hairDark = '#2b2420', hairMid = '#3a3029';
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-Math.PI / 2); // 局部 +y(颏) -> 画面右; 局部 -y(冠) -> 画面左
+  const fg = ctx.createRadialGradient(-r*0.08, -r*0.18, r*0.12, 0, 0, r*1.18);
+  fg.addColorStop(0, '#f9dcbf'); fg.addColorStop(.6, '#f0c096'); fg.addColorStop(1, '#dc9e70');
+  ctx.fillStyle = fg;
+  ctx.beginPath(); ctx.ellipse(0, 0, r*0.94, r*1.06, 0, 0, Math.PI*2); ctx.fill();
+  // 头发: 发际线 u=-0.52 波浪弧; 眉上缘 u=-0.20, 间隔 0.32r >= 嘴-下巴 0.34r(近似)
+  ctx.fillStyle = hairMid;
+  ctx.beginPath();
+  ctx.ellipse(0, -r*0.64, r*0.90, r*0.52, 0, Math.PI*1.06, Math.PI*1.94);
+  ctx.quadraticCurveTo(r*0.62, -r*0.62, r*0.80, -r*0.52);
+  ctx.quadraticCurveTo(r*0.52, -r*0.46, r*0.34, -r*0.56);
+  ctx.quadraticCurveTo(r*0.12, -r*0.48, -r*0.10, -r*0.58);
+  ctx.quadraticCurveTo(-r*0.38, -r*0.48, -r*0.58, -r*0.56);
+  ctx.quadraticCurveTo(-r*0.76, -r*0.52, r*-0.80, -r*0.52);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = hairDark; ctx.lineCap = 'round';
+  ctx.globalAlpha = 0.30; ctx.lineWidth = 2.0;
+  [-0.55, -0.30, -0.05, 0.20, 0.45].forEach(fx => {
+    ctx.beginPath(); ctx.moveTo(fx*r, -r*0.98);
+    ctx.quadraticCurveTo((fx+0.08)*r, -r*0.72, (fx+0.16)*r, -r*0.60);
     ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+  const tufts = [
+    [[-0.42,-0.92],[-0.64,-1.30],[-0.14,-0.98]],
+    [[-0.06,-0.98],[-0.12,-1.40],[ 0.26,-1.00]],
+    [[ 0.32,-0.92],[ 0.56,-1.28],[ 0.64,-0.96]],
+    [[-0.70,-0.76],[-1.00,-1.10],[-0.50,-0.86]]
+  ];
+  ctx.fillStyle = hairMid;
+  tufts.forEach(tf => {
+    const P = tf.map(p => ({ x: p[0]*r, y: p[1]*r }));
+    ctx.beginPath(); ctx.moveTo(P[0].x, P[0].y);
+    ctx.quadraticCurveTo(P[1].x, P[1].y, P[2].x, P[2].y); ctx.closePath(); ctx.fill();
+  });
+  _softEllipse(r*0.64, -r*0.50, r*0.17, r*0.18, hairDark, 0.26, 0);
+  _softEllipse(-r*0.64, -r*0.50, r*0.17, r*0.18, hairDark, 0.26, 0);
+  // 耳朵: 中心 u=+0.16(同眼高)
+  [-1, 1].forEach(s => {
+    _softEllipse(s*r*0.90, r*0.16, r*0.14, r*0.25, '#eab98e', 1, 0);
+    ctx.strokeStyle = '#b57a4e'; ctx.lineWidth = r*0.055;
+    ctx.beginPath(); ctx.arc(s*r*0.91, r*0.16, r*0.13, Math.PI*1.35, Math.PI*0.65, true); ctx.stroke();
+  });
+  // 眉: u 中心 -0.14(跨 -0.20..-0.08)
+  ctx.strokeStyle = '#241c16'; ctx.lineWidth = r*0.12; ctx.lineCap = 'round';
+  [-1, 1].forEach(s => {
+    ctx.beginPath();
+    ctx.moveTo(s*r*0.19, -r*0.13);
+    ctx.quadraticCurveTo(s*r*0.34, -r*0.19, s*r*0.50, -r*0.12);
+    ctx.stroke();
+  });
+  // 眼: 闭眼弧, 弧心 u=+0.16 半径 0.15 -> 眼带 u +0.08..+0.24
+  ctx.strokeStyle = '#342820'; ctx.lineWidth = r*0.09;
+  [-1, 1].forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s*r*0.34, r*0.15, r*0.15, Math.PI*0.16, Math.PI*0.84);
+    ctx.stroke();
+  });
+  // 鼻: 鼻梁自眼带下方 u=+0.26 下行到鼻尖 u=+0.58(与眼带拉开 0.34r, 眼-鼻段不再与眼同排), 尖略向口侧弯
+  ctx.strokeStyle = '#9a6038'; ctx.lineWidth = r*0.08;
+  ctx.beginPath();
+  ctx.moveTo(0, r*0.26);
+  ctx.quadraticCurveTo(-r*0.11, r*0.46, 0, r*0.58);
+  ctx.stroke();
+  // 嘴: u=+0.72
+  ctx.strokeStyle = '#8a4638'; ctx.lineWidth = r*0.09;
+  ctx.beginPath();
+  ctx.moveTo(-r*0.16, r*0.72);
+  ctx.quadraticCurveTo(0, r*0.81, r*0.16, r*0.72);
+  ctx.stroke();
+  ctx.restore();
+}
+function twoLabel(txt, x, y, color, align, size) {
+  ctx.save();
+  const fs = size || 17;
+  ctx.font = 'bold ' + fs + 'px "Microsoft YaHei",sans-serif';
+  ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(txt).width + 24, h = 31;
+  const bx = align === 'left' ? x - 12 : (align === 'right' ? x - w + 12 : x - w/2);
+  ctx.fillStyle = 'rgba(255,253,248,.90)';
+  ctx.strokeStyle = 'rgba(190,205,190,.95)'; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.roundRect(bx, y - h/2, w, h, 15); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = color; ctx.fillText(txt, x, y + 1);
+  ctx.restore();
+}
+function leader(from, to, color) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.globalAlpha = .6; ctx.lineWidth = 1.7;
+  ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+  ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(to.x, to.y, 3.8, 0, Math.PI*2); ctx.fillStyle = color; ctx.fill();
+  ctx.restore();
+}
+function softGlow(x, y, r, rgb, a) {
+  if (!showGlow) return;
+  const g = ctx.createRadialGradient(x, y, 4, x, y, r);
+  g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  ctx.save(); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+}
+function drawSceneBackground() {
+  ctx.fillStyle = '#fbfaf6'; ctx.fillRect(0, 0, W, H);
+  // legend bar (canvas coords, top)
+  ctx.save();
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.roundRect(16, 12, 566, 40, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = PAL.skin; ctx.strokeStyle = '#d9a377'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(30, 24, 26, 15, 7); ctx.fill(); ctx.stroke();
+  ctx.font = 'bold 14px "Microsoft YaHei",sans-serif'; ctx.fillStyle = '#2d3a32'; ctx.textAlign = 'left';
+  ctx.fillText('近侧＝右侧（实色）', 66, 37);
+  ctx.fillStyle = PAL.farSkin; ctx.strokeStyle = 'rgba(150,115,85,.45)';
+  ctx.beginPath(); ctx.roundRect(322, 24, 26, 15, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#5d6b62';
+  ctx.fillText('远侧＝左侧（浅色在后）', 358, 37);
+  ctx.restore();
+}
+function beginScene() {
+  ctx.save();
+  ctx.translate(0, SC.ty); ctx.scale(SC.k, SC.k);
+  // mat
+  ctx.save();
+  ctx.shadowColor = 'rgba(120,140,120,.18)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 7;
+  ctx.fillStyle = '#cfe0c4'; ctx.strokeStyle = '#9fb896'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(60, MAT_S, 850, 32, 16); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+function endScene() { ctx.restore(); }
+function contactLine(x1, x2) {
+  ctx.save();
+  ctx.strokeStyle = PAL.line; ctx.lineWidth = 5.5; ctx.lineCap = 'round'; ctx.globalAlpha = .9;
+  ctx.beginPath(); ctx.moveTo(x1, MAT_S - 3); ctx.lineTo(x2, MAT_S - 3); ctx.stroke();
+  ctx.restore();
+}
 
-    // STATIC CONTRALATERAL PAIR (锁定在空中：垂直手臂 + 90度桌面腿)
-    // Far Arm: 垂直朝天
-    const farArmTop = { x: shoulder.x, y: shoulder.y - 85 };
-    drawBone(shoulder, farArmTop, 5.5, '#94a3b8', true);
-    drawJoint(farArmTop, 3.5, '#94a3b8', true);
+function renderDeadbug(p) {
+  const cy = MAT_S - 34;
+  const headC = {x:250,y:cy-6}, shoulder = {x:330,y:cy}, hip = {x:566,y:cy};
+  const FO = 18;
+  const fSh = {x:shoulder.x-FO, y:shoulder.y-FO};
+  const fEl = {x:fSh.x-10, y:fSh.y-102}, fW = {x:fEl.x-14, y:fEl.y-92};
+  const fHip = {x:hip.x-26, y:hip.y-12};
+  const k0 = {x:fHip.x, y:fHip.y-136}, a0 = {x:fHip.x+124, y:fHip.y-136};
+  const k1 = {x:fHip.x+142, y:fHip.y+34}, a1 = {x:k1.x+128, y:k1.y+6};
+  const fk = lerpP(k0,k1,p), fa = lerpP(a0,a1,p);
+  const nKnee = {x:hip.x, y:hip.y-98}, nFoot = {x:hip.x+110, y:hip.y-98};
+  // near arm (right): fully straight, fixed total length 184 (=96+88); hand moves on an arc about shoulder
+  const ARM_L = 184;
+  const angN = (-95 - 89*p)*Math.PI/180;   // -95° (up, slightly forward) -> -184° (overhead behind head, just above mat)
+  const nHand = {x:shoulder.x + ARM_L*Math.cos(angN), y:shoulder.y + ARM_L*Math.sin(angN)};
 
-    // Near Leg: 悬空 90/90 桌面位 (空中倒桌子)
-    const nearKnee = { x: hip.x, y: hip.y - 75 };
-    const nearAnkle = { x: hip.x + 80, y: nearKnee.y };
-    drawBone(hip, nearKnee, 8, cForeground);
-    drawBone(nearKnee, nearAnkle, 6, cForeground);
-    drawJoint(nearKnee, 5, '#d4af37');
-    drawJoint(nearAnkle, 4, '#d4af37');
+  // far limbs (behind, solid pale with soft outline)
+  limbChain([fHip,fk],[32,25],PAL.farShort,{halo:false,outline:'rgba(40,58,64,.45)'});
+  limbChain([fk,fa],[25,18],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.30)'});
+  footShape(fk,fa,17,PAL.farSkin,false);
+  limbChain([fSh,fEl,fW],[26,21,16],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.32)'});
+  handMitten(fEl,fW,13,PAL.farSkin,false);
 
-    // DYNAMIC EXTENDING PAIR (对侧对向延展：悬空离地 5 至 10cm，绝不触地卸力！)
-    // Near Arm: 从垂直朝天向后延展至头部后方（悬空离地 10cm）
-    const armRad = (Math.PI / 2) * p;
-    const nearArmEnd = {
-      x: shoulder.x - Math.sin(armRad) * 95,
-      y: (shoulder.y - 85) + Math.sin(armRad) * 75
-    };
-    drawBone(shoulder, nearArmEnd, 7, cForeground);
-    drawJoint(nearArmEnd, 5, '#d4af37');
+  // torso shadow + body
+  ctx.save();
+  const sh = ctx.createLinearGradient(0,MAT_S-16,0,MAT_S+6);
+  sh.addColorStop(0,'rgba(96,118,100,0)'); sh.addColorStop(1,'rgba(96,118,100,.2)');
+  ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(430,MAT_S-4,300,13,0,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.save();
+  const tg = ctx.createLinearGradient(0,cy-60,0,cy+40);
+  tg.addColorStop(0,'#3fa387'); tg.addColorStop(.55,PAL.top); tg.addColorStop(1,'#24705c');
+  ctx.fillStyle = tg;
+  ctx.beginPath();
+  ctx.moveTo(312,cy+30);
+  ctx.bezierCurveTo(302,cy-8,320,cy-40,366,cy-48);
+  ctx.bezierCurveTo(430,cy-58,496,cy-52,542,cy-40);
+  ctx.bezierCurveTo(580,cy-30,602,cy-8,598,cy+14);
+  ctx.bezierCurveTo(594,cy+28,580,cy+34,556,cy+34);
+  ctx.lineTo(400,cy+34); ctx.bezierCurveTo(352,cy+34,320,cy+34,312,cy+30);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = PAL.short;
+  ctx.beginPath();
+  ctx.moveTo(530,cy-36); ctx.bezierCurveTo(570,cy-32,602,cy-12,600,cy+14);
+  ctx.bezierCurveTo(596,cy+30,578,cy+34,552,cy+34); ctx.lineTo(528,cy+34);
+  ctx.bezierCurveTo(522,cy+10,522,cy-16,530,cy-36); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // neck
+  ctx.save(); ctx.fillStyle = PAL.skin;
+  ctx.beginPath(); ctx.moveTo(headC.x+30,cy-10); ctx.quadraticCurveTo(headC.x+52,cy-20,shoulder.x-8,cy-16);
+  ctx.lineTo(shoulder.x-4,cy+10); ctx.quadraticCurveTo(headC.x+50,cy+16,headC.x+30,cy+12); ctx.closePath(); ctx.fill();
+  ctx.restore();
 
-    // Far Leg: 从空中 90/90 桌面位向前方水平蹬出（悬空离地 10cm）
-    const farKnee = {
-      x: hip.x + 75 * p,
-      y: (hip.y - 70) + 60 * p
-    };
-    const farAnkle = {
-      x: farKnee.x + 85,
-      y: farKnee.y - 5
-    };
-    drawBone(hip, farKnee, 6, '#94a3b8', true);
-    drawBone(farKnee, farAnkle, 5, '#94a3b8', true);
-    drawJoint(farKnee, 3.5, '#94a3b8', true);
-    drawJoint(farAnkle, 3, '#94a3b8', true);
+  // near side (solid, white halo)
+  limbChain([hip,nKnee],[38,28],PAL.short,{halo:true});
+  limbChain([nKnee,nFoot],[26,20],PAL.skin,{halo:true});
+  footShape(nKnee,nFoot,18,PAL.skin,true);
+  limbChain([shoulder,nHand],[28,18],PAL.skin,{halo:true});
+  handMitten(shoulder,nHand,15,PAL.skin,true);
 
-    // Joints
-    drawJoint(shoulder, 6, '#d4af37');
-    drawJoint(hip, 6.5, '#d4af37');
+  drawHead('up', headC.x, headC.y, 33);
+  contactLine(196, 596);
+  softGlow((shoulder.x+hip.x)/2, cy+2, 88, '94,234,212', 0.38 + 0.25*p);
 
-    // 核心抗伸展激活光晕
-    drawGlow({ x: cx, y: cy - 12 }, 36, 'rgb(6, 182, 212)', p);
+  // angle arc at near knee
+  ctx.save(); ctx.strokeStyle = 'rgba(47,138,114,.9)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(nKnee.x, nKnee.y, 42, 0, Math.PI/2); ctx.stroke();
+  ctx.font = 'bold 17px "Microsoft YaHei",sans-serif'; ctx.fillStyle = '#2f8a72'; ctx.textAlign = 'center';
+  ctx.fillText('90°', nKnee.x + 52, nKnee.y + 36); ctx.restore();
 
-    // 对侧动态对准虚线
-    if (p > 0.3) {
-      ctx.strokeStyle = '#0284c7';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(nearArmEnd.x, nearArmEnd.y); ctx.lineTo(farAnkle.x, farAnkle.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
+  // contralateral diagonal link (makes 对侧 explicit)
+  if (p > 0.3) {
+    ctx.save();
+    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3; ctx.setLineDash([9, 7]); ctx.globalAlpha = .85;
+    ctx.beginPath(); ctx.moveTo(nHand.x, nHand.y); ctx.lineTo(fa.x, fa.y); ctx.stroke();
+    ctx.setLineDash([]); ctx.restore();
+    const mx = (nHand.x+fa.x)/2, my = (nHand.y+fa.y)/2 - 18;
+    twoLabel('右手 ↔ 左腿（对侧交叉）', 240, MAT_S+28, '#0369a1', 'center', 17);
+    leader({x:262,y:MAT_S+14},{x:mx-30,y:my+16}, '#7cc3e6');
   }
 
-  // 2. 鸟狗式 (对侧抗旋转)
-  else if (currentEx === 'birddog') {
-    const cy = matY - 75;
-    const cx = W * 0.5;
+  twoLabel('右手（近侧）· 向头后伸', 170, 218, PAL.ink, 'center', 17);
+  leader({x:172,y:234},{x:nHand.x+6,y:nHand.y-10}, '#94a89a');
+  twoLabel('左手（远侧）· 竖直不动', 470, 118, PAL.soft, 'center', 17);
+  leader({x:470,y:136},{x:fW.x,y:fW.y-16}, '#b7c6ba');
+  twoLabel('左腿（远侧）· 向前蹬直', 806, 300, PAL.soft, 'center', 17);
+  leader({x:800,y:318},{x:fa.x-10,y:fa.y-8}, '#b7c6ba');
+  twoLabel('右腿（近侧）· 90°桌面位', 748, 210, PAL.ink, 'center', 17);
+  leader({x:726,y:224},{x:nFoot.x+8,y:nFoot.y-12}, '#94a89a');
+  twoLabel('面朝上 · 后脑贴垫', 128, 404, '#77573f', 'center', 17);
+  leader({x:150,y:414},{x:216,y:434}, '#c0a892');
+  twoLabel('后背贴垫（红线处零缝隙）', 548, MAT_S+28, PAL.line, 'center', 17);
+}
 
-    const shoulder = { x: cx - 75, y: cy };
-    const hip = { x: cx + 75, y: cy };
+function renderProne(p) {
+  // McKenzie press-up: hands stay planted, pelvis/legs stay on mat, elbows extend to lift chest
+  const hip = {x:576, y:MAT_S-20}, knee = {x:680, y:MAT_S-14}, ank = {x:788, y:MAT_S-10};
+  const L_T = 172;
+  const ang = (6 + 46*p) * Math.PI/180;
+  const sh = {x: hip.x - L_T*Math.cos(ang), y: hip.y - L_T*Math.sin(ang)};
+  const dir = {x:(sh.x-hip.x)/L_T, y:(sh.y-hip.y)/L_T};
+  const head = {x: sh.x + dir.x*46 - 4, y: sh.y + dir.y*46 - 8};
 
-    // Spine Neutral bar
-    drawBone(shoulder, hip, 12, cForeground);
+  // hands fixed on mat under chest
+  const handN = {x: 386, y: MAT_S-6}, handF = {x: handN.x - 16, y: handN.y + 2};
 
-    // Cervical spine neutral head
-    ctx.beginPath();
-    ctx.arc(shoulder.x - 30, shoulder.y - 5, 13, 0, Math.PI * 2);
-    ctx.fillStyle = cForeground;
-    ctx.fill();
+  // far arm (behind): shoulder far to handF
+  const shFar = {x: sh.x-12, y: sh.y+8};
+  const elF = solveIK(shFar, handF, 80, 80, -1);
+  limbChain([shFar, elF, handF], [24,19,15], PAL.farSkin, {halo:false,outline:'rgba(150,115,85,.32)'});
+  handMitten(elF, handF, 13, PAL.farSkin, false);
+  // far leg
+  limbChain([{x:hip.x-14,y:hip.y+4},{x:knee.x-12,y:knee.y+2},{x:ank.x-18,y:ank.y}],[34,27,18],PAL.farShort,{halo:false,outline:'rgba(40,58,64,.32)'});
+  footShape({x:ank.x-18,y:ank.y},{x:ank.x+8,y:ank.y+6},15,PAL.farSkin,false);
 
-    // SUPPORT LIMBS (手腕对肩垂直撑垫，膝盖对髋垂直跪垫)
-    const farHand = { x: shoulder.x, y: matY };
-    drawBone(shoulder, farHand, 5.5, '#94a3b8', true);
-    drawJoint(farHand, 3.5, '#94a3b8', true);
+  // torso from hip to shoulder (gentle curve)
+  limbChain([hip, {x:(hip.x+sh.x)/2, y:(hip.y+sh.y)/2+6}, sh],[62,58,52],PAL.top,{halo:true});
+  // neck
+  limbChain([sh, {x:head.x+12, y:head.y+12}],[26,24],PAL.skin,{halo:false});
 
-    const nearKnee = { x: hip.x, y: matY };
-    const nearFoot = { x: hip.x + 50, y: matY };
-    drawBone(hip, nearKnee, 8, cForeground);
-    drawBone(nearKnee, nearFoot, 6, cForeground);
-    drawJoint(nearKnee, 5.5, '#d4af37');
+  // near leg flat on mat
+  limbChain([hip,knee],[38,30],PAL.short,{halo:true});
+  limbChain([knee,ank],[28,20],PAL.skin,{halo:true});
+  footShape(ank,{x:ank.x+22,y:ank.y+8},17,PAL.skin,true);
 
-    // DYNAMIC EXTENDING PAIR (水平延展，骨盆绝不反弓)
-    const nearArmEnd = {
-      x: shoulder.x - 15 - p * 85,
-      y: (shoulder.y + 70) - p * 70
-    };
-    drawBone(shoulder, nearArmEnd, 7, cForeground);
-    drawJoint(nearArmEnd, 5, '#d4af37');
+  // near arm with two-bone IK (shoulder -> elbow -> fixed hand)
+  const elN = solveIK(sh, handN, 82, 82, -1);
+  limbChain([sh, elN, handN],[28,22,17],PAL.skin,{halo:true});
+  handMitten(elN, handN, 14, PAL.skin, true);
 
-    const farKneeEnd = {
-      x: hip.x + 15 + p * 65,
-      y: (hip.y + 70) - p * 70
-    };
-    const farAnkleEnd = {
-      x: farKneeEnd.x + p * 75,
-      y: farKneeEnd.y
-    };
-    drawBone(hip, farKneeEnd, 6, '#94a3b8', true);
-    drawBone(farKneeEnd, farAnkleEnd, 5, '#94a3b8', true);
-    drawJoint(farKneeEnd, 3.5, '#94a3b8', true);
-    drawJoint(farAnkleEnd, 3, '#94a3b8', true);
+  drawHead('down', head.x, head.y, 32);
+  contactLine(hip.x-40, ank.x+6);
+  softGlow(hip.x-26, hip.y-14, 64, '250,204,21', 0.22);
+  softGlow(sh.x, sh.y+4, 64, '94,234,212', 0.28);
 
-    drawJoint(shoulder, 6, '#d4af37');
-    drawJoint(hip, 6.5, '#d4af37');
+  // non-sliding note: small mat anchor marks under hands
+  ctx.save(); ctx.strokeStyle = 'rgba(201,74,74,.65)'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(handN.x-18, MAT_S-1); ctx.lineTo(handN.x+20, MAT_S-1); ctx.stroke(); ctx.restore();
 
-    drawGlow({ x: hip.x + 10, y: cy }, 34, 'rgb(245, 158, 11)', p); // 臀大肌
-    drawGlow({ x: cx - 10, y: cy }, 28, 'rgb(6, 182, 212)', p);   // 多裂肌/核心
+  twoLabel('双手撑住不动（位置不挪）', 300, MAT_S+28, '#2f6b52', 'center', 17);
+  leader({x:330,y:MAT_S+14},{x:handN.x-4,y:handN.y-4}, '#94a89a');
+  twoLabel('骨盆·大腿后侧贴垫', 740, MAT_S+28, '#c94a4a', 'center', 17);
+  twoLabel('手肘伸直到撑起胸口（腰臀放松）', Math.min(560, sh.x+120), Math.max(74, sh.y-102), PAL.ink, 'center', 17);
+  leader({x:Math.min(540,sh.x+110),y:Math.max(90,sh.y-86)},{x:sh.x+8,y:sh.y-12}, '#94a89a');
+}
 
-    if (p > 0.4) {
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(nearArmEnd.x, nearArmEnd.y); ctx.lineTo(farAnkleEnd.x, farAnkleEnd.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
+function renderStanding(p) {
+  const ankle = {x:432, y:MAT_S-6}, knee = {x:432, y:MAT_S-108}, hip = {x:432, y:MAT_S-212};
+  const th = (6 + 28*p) * Math.PI/180;
+  const sh = {x: hip.x + 150*Math.sin(th), y: hip.y - 150*Math.cos(th)};
+  const head = {x: sh.x + 34*Math.sin(th) + 4, y: sh.y - 34*Math.cos(th) - 4};
+  // far leg/arm behind
+  limbChain([{x:ankle.x+16,y:ankle.y},{x:knee.x+14,y:knee.y},{x:hip.x+14,y:hip.y+4}],[26,28,34],PAL.farShort,{halo:false,outline:'rgba(40,58,64,.3)'});
+  footShape({x:ankle.x+14,y:ankle.y+2},{x:ankle.x-26,y:ankle.y+2},15,PAL.farSkin,false);
+
+  // torso
+  limbChain([hip,sh],[64,56],PAL.top,{halo:true});
+  // near leg
+  limbChain([hip,knee,ankle],[36,30,24],PAL.short,{halo:true});
+  footShape(ankle,{x:ankle.x-30,y:ankle.y+4},18,PAL.skin,true);
+
+  // hands bracing lower back, pushing pelvis forward
+  const handPos = {x: hip.x + 20, y: hip.y - 8};
+  const elb = {x: handPos.x + 54, y: handPos.y - 30};
+  limbChain([sh, elb, handPos],[24,20,15],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.3)'});
+  limbChain([{x:sh.x+4,y:sh.y+6}, {x:elb.x+14,y:elb.y+14}, {x:handPos.x+8,y:handPos.y+6}],[26,21,16],PAL.skin,{halo:true});
+  handMitten(elb, handPos, 14, PAL.skin, true);
+
+  drawHead('left', head.x, head.y, 30);
+  // contact on mat under feet
+  ctx.save(); ctx.strokeStyle = PAL.line; ctx.lineWidth = 5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(ankle.x-30, MAT_S-3); ctx.lineTo(ankle.x+28, MAT_S-3); ctx.stroke(); ctx.restore();
+
+  // pelvis forward arrow
+  ctx.save(); ctx.strokeStyle = '#c94a4a'; ctx.lineWidth = 3.5;
+  const ax = hip.x - 8, ay = hip.y + 4;
+  ctx.beginPath(); ctx.moveTo(ax+34, ay); ctx.lineTo(ax-28, ay); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ax-28, ay); ctx.lineTo(ax-16, ay-9); ctx.moveTo(ax-28, ay); ctx.lineTo(ax-16, ay+9); ctx.stroke();
+  ctx.restore();
+
+  twoLabel('双腿站直 · 膝盖不弯', 200, 300, PAL.ink, 'center', 17);
+  leader({x:240,y:300},{x:knee.x-14,y:knee.y}, '#94a89a');
+  twoLabel('双手顶腰骶 · 骨盆往前推', 660, hip.y+12, '#c94a4a', 'center', 17);
+  leader({x:575,y:hip.y+12},{x:handPos.x+16,y:handPos.y+6}, '#e0a0a0');
+  twoLabel('胸廓顺势后伸 · 微抬头（不折脖）', 190, 128, PAL.ink, 'center', 17);
+  leader({x:240,y:134},{x:sh.x-12,y:sh.y+10}, '#94a89a');
+  softGlow(hip.x, hip.y-10, 70, '250,204,21', 0.3);
+}
+
+function renderBirdDog(p) {
+  const S = {x:446, y:318}, Hp = {x:592, y:318};
+  const nh0 = {x:S.x-14, y:MAT_S-8}, nh1 = {x:S.x-186, y:S.y-2};
+  const nh = lerpP(nh0, nh1, p);
+  const fk0 = {x:Hp.x+6, y:MAT_S-18}, fa0 = {x:Hp.x+70, y:MAT_S-14};
+  const fk1 = {x:Hp.x+104, y:Hp.y+2}, fa1 = {x:Hp.x+232, y:Hp.y};
+  const fk = lerpP(fk0,fk1,p), fa = lerpP(fa0,fa1,p);
+
+  // far support hand planted under shoulder
+  limbChain([{x:S.x+12,y:S.y+8},{x:S.x+12,y:MAT_S-8}],[24,20],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.32)'});
+  handMitten({x:S.x+12,y:MAT_S-30},{x:S.x+12,y:MAT_S-8},12,PAL.farSkin,false);
+  // far leg (behind, pale)
+  limbChain([Hp,fk],[32,25],PAL.farShort,{halo:false,outline:'rgba(40,58,64,.4)'});
+  limbChain([fk,fa],[25,18],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.3)'});
+  footShape(fk,fa,17,PAL.farSkin,false);
+
+  // torso
+  limbChain([S,Hp],[62,60],PAL.top,{halo:true});
+
+  // extending near arm drawn BEFORE head so face stays clean
+  limbChain([S,nh],[26,19],PAL.skin,{halo:true});
+  handMitten(S,nh,14,PAL.skin,true);
+
+  // head in front of shoulder (face down)
+  drawHead('down', S.x-44, S.y+4, 31);
+  limbChain([S,{x:S.x-22,y:S.y+2}],[24,22],PAL.skin,{halo:false});
+
+  // near knee support leg (kneeling on mat)
+  const nKnee = {x:Hp.x-2, y:MAT_S-16}, nAnk = {x:Hp.x+64, y:MAT_S-14};
+  limbChain([Hp,nKnee],[36,30],PAL.short,{halo:true});
+  limbChain([nKnee,nAnk],[26,20],PAL.skin,{halo:true});
+  footShape(nKnee,nAnk,17,PAL.skin,true);
+
+  contactLine(S.x+2, S.x+24);
+  contactLine(nKnee.x-20, nAnk.x+20);
+  ctx.save(); ctx.strokeStyle = 'rgba(71,85,105,.45)'; ctx.setLineDash([8,7]); ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(140, S.y); ctx.lineTo(860, S.y); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  softGlow(Hp.x+6, Hp.y, 72, '245,158,11', 0.3);
+
+  const early = p < 0.3;
+  twoLabel('左手（远侧）· 撑在肩正下方', 300, MAT_S+28, PAL.soft, 'center', 17);
+  twoLabel('右腿（近侧）· 膝盖跪在垫上', 640, MAT_S+28, PAL.ink, 'center', 17);
+  twoLabel(early ? '右手（近侧）· 起始撑在垫面' : '右手（近侧）· 向前伸平', 196, 200, PAL.ink, 'center', 17);
+  leader({x:196,y:218},{x:nh.x+6,y:nh.y-6}, '#94a89a');
+  twoLabel(early ? '左腿（远侧）· 起始屈膝跪垫' : '左腿（远侧）· 向后蹬平', 786, 200, PAL.soft, 'center', 17);
+  leader({x:786,y:218},{x:fa.x-6,y:fa.y-6}, '#b7c6ba');
+  if (!early) twoLabel('躯干一条水平直线（虚线）', 560, 226, '#475569', 'center', 17);
+}
+
+function solveIK(hip, foot, L1, L2, sign) {
+  const dx = foot.x - hip.x, dy = foot.y - hip.y;
+  const d0 = Math.hypot(dx, dy), d = Math.max(Math.abs(L1-L2)+2, Math.min(L1+L2-2, d0));
+  const a = (L1*L1 - L2*L2 + d*d) / (2*d), h = Math.sqrt(Math.max(0, L1*L1 - a*a));
+  const mx = hip.x + dx*(a/d0), my = hip.y + dy*(a/d0);
+  const nx = -dy/d0, ny = dx/d0;
+  return { x: mx + nx*h*sign, y: my + ny*h*sign };
+}
+function renderBridge(p) {
+  const shoulder = {x:330, y:MAT_S-20}, head = {x:276, y:MAT_S-22};
+  const hip = {x:528, y:MAT_S - 38 - 72*p};
+  const footF = {x:646, y:MAT_S-6};
+  const knee = solveIK(hip, footF, 116, 126, -1);
+  // far side behind
+  limbChain([{x:shoulder.x-6,y:shoulder.y+6},{x:hip.x-16,y:hip.y+8}],[40,44],PAL.farTop,{halo:false,outline:'rgba(20,60,45,.25)'});
+  const fKnee = solveIK({x:hip.x-18,y:hip.y+8}, {x:footF.x-14,y:footF.y}, 116,126,-1);
+  limbChain([{x:hip.x-18,y:hip.y+8},fKnee],[34,26],PAL.farShort,{halo:false,outline:'rgba(40,58,64,.3)'});
+  limbChain([fKnee,{x:footF.x-14,y:footF.y}],[24,19],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.25)'});
+  footFlat(footF.x-14, footF.y, PAL.farSkin, false);
+  // far arm on mat
+  limbChain([{x:shoulder.x-8,y:shoulder.y+4},{x:shoulder.x+54,y:MAT_S-8},{x:shoulder.x+108,y:MAT_S-6}],[22,18,14],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.25)'});
+
+  // near torso + head
+  limbChain([shoulder,hip],[62,66],PAL.top,{halo:true});
+  drawHead('up', head.x, head.y, 32);
+  // near leg
+  limbChain([hip,knee],[38,29],PAL.short,{halo:true});
+  limbChain([knee,footF],[26,20],PAL.skin,{halo:true});
+  footFlat(footF.x, footF.y, PAL.skin, true);
+  // near arm resting on mat
+  limbChain([shoulder,{x:shoulder.x+54,y:MAT_S-8},{x:shoulder.x+110,y:MAT_S-5}],[24,20,15],PAL.skin,{halo:true});
+
+  contactLine(head.x-30, shoulder.x+10);
+  softGlow(hip.x-4, hip.y-8, 76, '245,158,11', 0.38);
+  // alignment line shoulder-hip-knee
+  if (p > 0.4) {
+    ctx.save(); ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3; ctx.setLineDash([8,7]);
+    ctx.beginPath(); ctx.moveTo(shoulder.x, shoulder.y-18); ctx.lineTo(knee.x, knee.y-18); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    twoLabel('肩—髋—膝成一条斜直线', (shoulder.x+knee.x)/2 - 30, Math.min(shoulder.y,knee.y)-156, '#0f766e', 'center', 17);
   }
+  twoLabel('后脑·上背贴垫', head.x-10, MAT_S+28, '#77573f', 'center', 17);
+  twoLabel('双脚踩实垫面（不滑动）', footF.x+10, MAT_S+28, PAL.ink, 'center', 17);
+  leader({x:footF.x,y:MAT_S+14},{x:footF.x,y:footF.y+6}, '#94a89a');
+  twoLabel('屁股夹紧把胯顶起', hip.x+30, hip.y-74, '#92400e', 'center', 17);
+}
 
-  // 3. 俯卧伸展 (麦肯基卧姿复位)
-  else if (currentEx === 'prone') {
-    const hip = { x: W * 0.55, y: matY - 6 };
-    const ankle = { x: W * 0.88, y: matY - 6 };
+function renderClamshell(p) {
+  const shoulder = {x:320, y:MAT_S-38}, hip = {x:524, y:MAT_S-40}, head = {x:258, y:MAT_S-52};
+  const BA = {x: hip.x + 176, y: MAT_S - 10};          // shared heel pivot (both feet stay here)
+  const bKnee = {x: hip.x + 96, y: MAT_S - 30};        // bottom leg lies on the mat, knee low
+  const k0 = {x: hip.x + 106, y: hip.y - 44};          // top knee closed (stacked above bottom knee)
+  const th1 = 51 * Math.PI/180;
+  const k1 = {x: hip.x + 112*Math.cos(th1), y: hip.y - 112*Math.sin(th1)};  // top knee open
+  const tKnee = lerpP(k0, k1, p);
 
-    // Pelvis pinned to mat
-    drawBone(hip, ankle, 9, cForeground);
+  // bottom leg on mat (fixed, never moves)
+  limbChain([hip,bKnee],[34,27],PAL.farShort,{halo:false,outline:'rgba(40,58,64,.35)'});
+  limbChain([bKnee,BA],[24,19],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.25)'});
+  footFlat(BA.x, BA.y, PAL.farSkin, false);
+  // bottom arm stretched along the mat under the head (pillow arm) — the key side-lying cue
+  limbChain([{x:shoulder.x-8,y:MAT_S-18},{x:shoulder.x-78,y:MAT_S-14},{x:shoulder.x-146,y:MAT_S-15}],[23,19,15],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.45)'});
+  handMitten({x:shoulder.x-112,y:MAT_S-14},{x:shoulder.x-148,y:MAT_S-15},13,PAL.farSkin,false);
 
-    // Spine arching upwards
-    const shoulder = {
-      x: hip.x - 110,
-      y: hip.y - 20 - p * 80
-    };
-    drawBone(hip, shoulder, 12, cForeground);
+  // torso lying on side
+  limbChain([shoulder,hip],[60,64],PAL.top,{halo:true});
+  limbChain([shoulder,{x:shoulder.x+26,y:shoulder.y+34},{x:shoulder.x+62,y:MAT_S-8}],[25,20,16],PAL.skin,{halo:true});
+  handMitten({x:shoulder.x+40,y:shoulder.y+16},{x:shoulder.x+62,y:MAT_S-8},13,PAL.skin,true);
 
-    // Head
-    ctx.beginPath();
-    ctx.arc(shoulder.x - 20, shoulder.y - 18, 13, 0, Math.PI * 2);
-    ctx.fillStyle = cForeground;
-    ctx.fill();
+  // top leg: knee rises around hip, shin always ends at the shared heel point
+  limbChain([hip,tKnee],[38,30],PAL.short,{halo:true});
+  limbChain([tKnee,BA],[26,20],PAL.skin,{halo:true});
+  footFlat(BA.x + 4, BA.y - 2, PAL.skin, true);
 
-    // Arm pushing up
-    const hand = { x: shoulder.x + 25, y: matY };
-    drawBone(shoulder, hand, 7, cForeground);
-    drawJoint(hand, 4.5, '#d4af37');
+  drawHeadScreen(head.x, head.y, 31);   // 侧卧：脸正对屏幕（朝向观看者），头顶朝左、下巴朝右向肩
+  contactLine(head.x-34, BA.x+24);
+  softGlow(hip.x+12, hip.y-14, 76, '245,158,11', 0.4);
 
-    // Pelvis pin
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(hip.x, matY, 6, 0, Math.PI * 2);
-    ctx.fill();
+  // upward opening arrow beside knee
+  ctx.save(); ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+  const axp = tKnee.x - 38, a0y = tKnee.y + 40, a1y = tKnee.y - 28;
+  ctx.beginPath(); ctx.moveTo(axp, a0y); ctx.lineTo(axp, a1y); ctx.stroke();
+  ctx.fillStyle = '#0d9488'; ctx.beginPath();
+  ctx.moveTo(axp, a1y-10); ctx.lineTo(axp-9, a1y+8); ctx.lineTo(axp+9, a1y+8); ctx.closePath(); ctx.fill();
+  ctx.restore();
 
-    drawJoint(hip, 6.5, '#d4af37');
-    drawJoint(shoulder, 6, '#d4af37');
+  twoLabel('侧卧 · 脸对屏幕 · 骨盆不后倒', 316, MAT_S-214, PAL.ink, 'center', 17);
+  leader({x:316,y:MAT_S-196},{x:392,y:hip.y-34}, '#94a89a');
+  twoLabel(p < 0.3 ? '上膝准备（两腿叠放）' : '上膝像蚌壳向上打开', tKnee.x-4, tKnee.y-52, '#0f766e', 'center', 17);
+  leader({x:tKnee.x-2,y:tKnee.y-36},{x:tKnee.x,y:tKnee.y-14}, '#94a89a');
+  twoLabel('下腿贴垫不动', bKnee.x+10, MAT_S+28, PAL.soft, 'center', 17);
+  twoLabel('双脚跟贴紧做转轴', BA.x-6, MAT_S+28, PAL.ink, 'center', 17);
+}
 
-    drawGlow({ x: (hip.x + shoulder.x)/2, y: (hip.y + shoulder.y)/2 }, 36, 'rgb(34, 197, 94)', p);
-  }
-
-  // 4. 站立后伸 (麦肯基立姿复位)
-  else if (currentEx === 'standing') {
-    const cx = W * 0.5;
-    const ankle = { x: cx, y: matY };
-    const knee = { x: cx, y: matY - 80 };
-    const hip = { x: cx - p * 30, y: matY - 150 };
-
-    // Straight legs
-    drawBone(ankle, knee, 8, cForeground);
-    drawBone(knee, hip, 9, cForeground);
-    drawJoint(knee, 5, '#d4af37');
-
-    // Torso arching back
-    const shoulder = {
-      x: hip.x + 35 * p,
-      y: hip.y - 75 + 10 * p
-    };
-    drawBone(hip, shoulder, 12, cForeground);
-
-    ctx.beginPath();
-    ctx.arc(shoulder.x + 15 * p, shoulder.y - 22, 13, 0, Math.PI * 2);
-    ctx.fillStyle = cForeground;
-    ctx.fill();
-
-    // Hands on sacrum
-    const elbow = { x: shoulder.x + 24, y: shoulder.y + 35 };
-    const hand = { x: hip.x + 8, y: hip.y - 15 };
-    drawBone(shoulder, elbow, 6, cBackground);
-    drawBone(elbow, hand, 6, '#d4af37');
-    drawJoint(hand, 4.5, '#d4af37');
-
-    drawJoint(hip, 6.5, '#d4af37');
-    drawJoint(shoulder, 6, '#d4af37');
-
-    drawGlow(hip, 30, 'rgb(34, 197, 94)', p);
-
-    if (p > 0.4) {
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(hip.x + 20, hip.y); ctx.lineTo(hip.x - 30, hip.y);
-      ctx.stroke();
-    }
-  }
-
-  // 5. 臀桥 (伸髋动力)
-  else if (currentEx === 'bridge') {
-    const shoulder = { x: W * 0.28, y: matY - 6 };
-    const foot = { x: W * 0.72, y: matY };
-
-    const hip = {
-      x: W * 0.48,
-      y: matY - 15 - p * 75
-    };
-    const knee = {
-      x: W * 0.62,
-      y: matY - 45 - p * 35
-    };
-
-    // Legs
-    drawBone(foot, knee, 8, cForeground);
-    drawBone(knee, hip, 9, cForeground);
-    // Torso
-    drawBone(hip, shoulder, 12, cForeground);
-
-    ctx.beginPath();
-    ctx.arc(shoulder.x - 22, shoulder.y - 5, 13, 0, Math.PI * 2);
-    ctx.fillStyle = cForeground;
-    ctx.fill();
-
-    drawJoint(shoulder, 6, '#d4af37');
-    drawJoint(hip, 6.5, '#d4af37');
-    drawJoint(knee, 5, '#d4af37');
-    drawJoint(foot, 4.5, '#d4af37');
-
-    drawGlow({ x: hip.x - 10, y: hip.y + 10 }, 36, 'rgb(245, 158, 11)', p);
-
-    if (p > 0.6) {
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(shoulder.x, shoulder.y); ctx.lineTo(knee.x, knee.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-  }
-
-  // 6. 蚌式开合 (骨盆侧向稳定)
-  else if (currentEx === 'clamshell') {
-    const cy = matY - 30;
-    const shoulder = { x: W * 0.32, y: cy };
-    const hip = { x: W * 0.54, y: cy };
-    const feet = { x: W * 0.74, y: matY };
-
-    drawBone(shoulder, hip, 12, cForeground);
-
-    ctx.beginPath();
-    ctx.arc(shoulder.x - 22, shoulder.y - 8, 13, 0, Math.PI * 2);
-    ctx.fillStyle = cForeground;
-    ctx.fill();
-
-    // Bottom leg flat on mat
-    const bKnee = { x: W * 0.66, y: matY };
-    drawBone(hip, bKnee, 6, '#94a3b8', true);
-    drawBone(bKnee, feet, 5, '#94a3b8', true);
-
-    // Top leg opening up
-    const tKnee = {
-      x: W * 0.64,
-      y: matY - p * 65
-    };
-    drawBone(hip, tKnee, 8, cForeground);
-    drawBone(tKnee, feet, 6, cForeground);
-
-    drawJoint(hip, 6.5, '#d4af37');
-    drawJoint(tKnee, 5, '#d4af37');
-    drawJoint(feet, 4.5, '#d4af37');
-
-    drawGlow({ x: hip.x + 12, y: hip.y - 12 }, 32, 'rgb(245, 158, 11)', p);
-  }
+function renderFrame(p) {
+  p = Math.max(0, Math.min(1, p));
+  drawSceneBackground();
+  beginScene();
+  if (currentEx === 'deadbug') renderDeadbug(p);
+  else if (currentEx === 'prone') renderProne(p);
+  else if (currentEx === 'standing') renderStanding(p);
+  else if (currentEx === 'birddog') renderBirdDog(p);
+  else if (currentEx === 'bridge') renderBridge(p);
+  else if (currentEx === 'clamshell') renderClamshell(p);
+  endScene();
 }
 
 function animate(timestamp) {
   const dt = (timestamp - lastTimestamp) / 1000;
   lastTimestamp = timestamp;
+  if (QS.get('still')) {
+    if (QS.get('ex')) { selectEx(QS.get('ex')); QS.delete('ex'); }
+    renderFrame(parseFloat(QS.get('p') || '0.62'));
+    if (QS.get('solo')) {
+      document.querySelectorAll('body *').forEach(el => { if (el !== canvas && !el.contains(canvas)) el.style.display = 'none'; });
+      document.body.style.margin = '0'; document.body.style.padding = '0'; document.body.style.background = '#fff';
+      canvas.style.width = '800px'; canvas.style.height = '450px';
+      canvas.style.borderRadius = '0';
+    }
+    return;
+  }
 
   if (isPlaying) {
     animPhase = (animPhase + (dt * speed) / 2.0) % 1.0;
