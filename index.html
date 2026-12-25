@@ -1263,7 +1263,7 @@ function renderClamshell(p) {
     ctx.beginPath(); ctx.arc(hip.x, hip.y, TH, a0, ang, true); ctx.stroke(); ctx.restore();
   }
   limbChain([tKnee,tAnkle,tToe],[22,16,12],PAL.skin,{halo:false});
-  limbChain([{x:hip.x-4,y:hip.y-32},tKnee],[36,28],PAL.short,{halo:true});
+  limbChain([{x:hip.x-4,y:hip.y-18},tKnee],[36,28],PAL.short,{halo:true});
 
   drawHeadScreen(head.x, head.y, 31);
   softGlow(hip.x+12, hip.y-14, 76, '245,158,11', 0.4);
