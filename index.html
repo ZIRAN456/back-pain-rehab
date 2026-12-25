@@ -464,9 +464,9 @@ const DB = {
   clamshell: {
     group: 'boxGroupC',
     name: '蚌式开合 Clamshell', groupTag: '久站腰酸假翘臀型', typeTag: '侧方骨盆锁紧 · 每侧15次·3组',
-    contra: '【双脚后跟贴死做转轴】+【上面的膝盖像蚌壳一样向上打开】：身体侧躺，骨盆垂直地面绝不往后倒，纯靠屁股外侧上方那一块肌肉（臀中肌）发力向上张开。',
+    contra: '【双脚跟贴紧不动】+【上面的膝盖像蚌壳一样向上打开】：身体侧躺，骨盆正对屏幕不往后倒，纯靠屁股外侧上方那一块肌肉（臀中肌）发力向上张开。',
     target: '走路走多了后腰两侧酸胀；走路时屁股和大腿左右摇摇晃晃；单腿站立不稳容易摔倒；深蹲时双膝容易往内扣的人群。',
-    cues: '侧身躺平，双腿弯曲90度叠放，双脚后跟紧紧贴在一起；后背保持平直，屁股外侧使劲，把上面的膝盖像蚌壳张开一样往上翻开，在最高点停留2秒。',
+    cues: '侧躺，左臂伸直贴在躯干上侧；双腿屈膝≈90度、脚跟着贴紧不动；骨盆稳定不动，把上面的膝盖像蚌壳张开一样往上翻开，在最高点停留2秒再放下。',
     warning: '膝盖往上开的时候，整个骨盆身子千万不能顺势往后翻倒借力；如果身体容易往后倒，后背可以靠着墙壁做。'
   }
 };
@@ -1221,50 +1221,68 @@ function renderBridge(p) {
 }
 
 function renderClamshell(p) {
-  const shoulder = {x:320, y:MAT_S-38}, hip = {x:524, y:MAT_S-40}, head = {x:258, y:MAT_S-52};
-  const BA = {x: hip.x + 176, y: MAT_S - 10};          // shared heel pivot (both feet stay here)
-  const bKnee = {x: hip.x + 96, y: MAT_S - 30};        // bottom leg lies on the mat, knee low
-  const k0 = {x: hip.x + 106, y: hip.y - 44};          // top knee closed (stacked above bottom knee)
-  const th1 = 51 * Math.PI/180;
-  const k1 = {x: hip.x + 112*Math.cos(th1), y: hip.y - 112*Math.sin(th1)};  // top knee open
-  const tKnee = lerpP(k0, k1, p);
+  const shoulder = {x:320, y:MAT_S-38}, hip = {x:524, y:MAT_S-42}, head = {x:258, y:MAT_S-54};
+  // 右腿（下腿）：整腿水平贴垫、全程不动（大腿/膝/小腿/脚 y 恒定）；露出一截小腿（膝→踝 48px）
+  const bHy = MAT_S - 12;
+  const bHip = {x: hip.x - 4, y: bHy};
+  const bKnee = {x: hip.x + 92, y: bHy};
+  const bAnkle = {x: hip.x + 140, y: bHy};
+  const bToe = {x: hip.x + 162, y: bHy - 1};
+  // 左腿（上腿，动）：双脚挨紧不动——上踝/上脚与下踝邻近（上移 12px），全程不动；上膝绕髋打开 ~30°
+  const TH = 92;
+  const a0 = 0;
+  const a1 = -30 * Math.PI/180;
+  const ang = a0 + (a1 - a0) * p;
+  const tKnee = {x: hip.x + TH*Math.cos(ang), y: hip.y + TH*Math.sin(ang)};
+  const tAnkle = {x: bAnkle.x, y: bAnkle.y - 12};
+  const tToe = {x: bToe.x, y: bToe.y - 12};
+  const early = p < 0.3;
 
-  // bottom leg on mat (fixed, never moves)
-  limbChain([hip,bKnee],[34,27],PAL.farShort,{halo:false,outline:'rgba(40,58,64,.35)'});
-  limbChain([bKnee,BA],[24,19],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.25)'});
-  footFlat(BA.x, BA.y, PAL.farSkin, false);
-  // bottom arm stretched along the mat under the head (pillow arm) — the key side-lying cue
+  // 下侧手臂垫在头下
   limbChain([{x:shoulder.x-8,y:MAT_S-18},{x:shoulder.x-78,y:MAT_S-14},{x:shoulder.x-146,y:MAT_S-15}],[23,19,15],PAL.farSkin,{halo:false,outline:'rgba(150,115,85,.45)'});
   handMitten({x:shoulder.x-112,y:MAT_S-14},{x:shoulder.x-148,y:MAT_S-15},13,PAL.farSkin,false);
 
-  // torso lying on side
+  // 躯干侧卧 + 领口 U 线
   limbChain([shoulder,hip],[60,64],PAL.top,{halo:true});
-  limbChain([shoulder,{x:shoulder.x+26,y:shoulder.y+34},{x:shoulder.x+62,y:MAT_S-8}],[25,20,16],PAL.skin,{halo:true});
-  handMitten({x:shoulder.x+40,y:shoulder.y+16},{x:shoulder.x+62,y:MAT_S-8},13,PAL.skin,true);
+  ctx.save(); ctx.strokeStyle='rgba(255,253,248,.95)'; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(296,412); ctx.quadraticCurveTo(330,432,296,452); ctx.stroke(); ctx.restore();
+  twoLabel('侧卧 · 胸腹朝屏幕 · 骨盆不后倒', 236, MAT_S-242, PAL.ink, 'center', 16);
+  leader({x:268,y:MAT_S-224},{x:296,y:hip.y+6}, '#94a89a');
 
-  // top leg: knee rises around hip, shin always ends at the shared heel point
-  limbChain([hip,tKnee],[38,30],PAL.short,{halo:true});
-  limbChain([tKnee,BA],[26,20],PAL.skin,{halo:true});
-  footFlat(BA.x + 4, BA.y - 2, PAL.skin, true);
+  // 右腿（下腿）：水平整腿；小腿段（膝→踝）露出，在后先画，大腿盖小腿根在前；脚在水平面上
+  limbChain([bKnee,bAnkle,bToe],[21,16,12],PAL.farSkin,{halo:false});
+  limbChain([bHip,{x:bKnee.x+6,y:bHy}],[34,27],PAL.farShort,{halo:false,outline:'rgba(40,58,64,.35)'});
 
-  drawHeadScreen(head.x, head.y, 31);   // 侧卧：脸正对屏幕（朝向观看者），头顶朝左、下巴朝右向肩
-  contactLine(head.x-34, BA.x+24);
+  // 左臂：上移到肩膀、保持伸直
+  limbChain([{x:shoulder.x+2,y:shoulder.y-30},{x:shoulder.x+150,y:shoulder.y-30}],[24,18],PAL.skin,{halo:true});
+  handMitten({x:shoulder.x+118,y:shoulder.y-30},{x:shoulder.x+150,y:shoulder.y-30},13,PAL.skin,true);
+
+  // 左腿（上腿）：小腿连到挨紧的固定上踝（在后）→ 大腿盖小腿根（前）；打开角 30° 内小腿拉长有限
+  if (p > 0.03) {
+    ctx.save(); ctx.strokeStyle='rgba(13,148,136,.45)'; ctx.lineWidth=2.5; ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.arc(hip.x, hip.y, TH, a0, ang, true); ctx.stroke(); ctx.restore();
+  }
+  limbChain([tKnee,tAnkle,tToe],[22,16,12],PAL.skin,{halo:false});
+  limbChain([{x:hip.x-4,y:hip.y-32},tKnee],[36,28],PAL.short,{halo:true});
+
+  drawHeadScreen(head.x, head.y, 31);
   softGlow(hip.x+12, hip.y-14, 76, '245,158,11', 0.4);
 
-  // upward opening arrow beside knee
-  ctx.save(); ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
-  const axp = tKnee.x - 38, a0y = tKnee.y + 40, a1y = tKnee.y - 28;
-  ctx.beginPath(); ctx.moveTo(axp, a0y); ctx.lineTo(axp, a1y); ctx.stroke();
-  ctx.fillStyle = '#0d9488'; ctx.beginPath();
-  ctx.moveTo(axp, a1y-10); ctx.lineTo(axp-9, a1y+8); ctx.lineTo(axp+9, a1y+8); ctx.closePath(); ctx.fill();
-  ctx.restore();
+  if (!early) {
+    ctx.save(); ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    const axp = tKnee.x - 36, a0y = tKnee.y + 18, a1y = tKnee.y - 30;
+    ctx.beginPath(); ctx.moveTo(axp, a0y); ctx.lineTo(axp, a1y); ctx.stroke();
+    ctx.fillStyle = '#0d9488'; ctx.beginPath();
+    ctx.moveTo(axp, a1y-10); ctx.lineTo(axp-9, a1y+8); ctx.lineTo(axp+9, a1y+8); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
 
-  twoLabel('侧卧 · 脸对屏幕 · 骨盆不后倒', 316, MAT_S-214, PAL.ink, 'center', 17);
-  leader({x:316,y:MAT_S-196},{x:392,y:hip.y-34}, '#94a89a');
-  twoLabel(p < 0.3 ? '上膝准备（两腿叠放）' : '上膝像蚌壳向上打开', tKnee.x-4, tKnee.y-52, '#0f766e', 'center', 17);
-  leader({x:tKnee.x-2,y:tKnee.y-36},{x:tKnee.x,y:tKnee.y-14}, '#94a89a');
-  twoLabel('下腿贴垫不动', bKnee.x+10, MAT_S+28, PAL.soft, 'center', 17);
-  twoLabel('双脚跟贴紧做转轴', BA.x-6, MAT_S+28, PAL.ink, 'center', 17);
+  twoLabel(early ? '上腿（左腿）· 起始' : '上腿（左腿）· 膝盖向上打开', tKnee.x-4, tKnee.y-64, '#0f766e', 'center', 16);
+  leader({x:tKnee.x-2,y:tKnee.y-48},{x:tKnee.x,y:tKnee.y-14}, '#94a89a');
+  twoLabel('双脚挨紧不动', tAnkle.x + 120, tAnkle.y - 24, PAL.ink, 'center', 16);
+  leader({x:tAnkle.x + 56, y:tAnkle.y - 22},{x:tAnkle.x + 8, y:tAnkle.y}, '#94a89a');
+  twoLabel('下腿（右腿）水平贴垫不动', 700, MAT_S+47, PAL.soft, 'center', 16);
+  leader({x:652,y:MAT_S+31},{x:bKnee.x-8,y:bKnee.y+2}, '#94a89a');
 }
 
 function renderFrame(p) {
