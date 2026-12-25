@@ -1228,10 +1228,10 @@ function renderClamshell(p) {
   const bKnee = {x: hip.x + 92, y: bHy};
   const bAnkle = {x: hip.x + 140, y: bHy};
   const bToe = {x: hip.x + 162, y: bHy - 1};
-  // 左腿（上腿，动）：双脚挨紧不动——上踝/上脚与下踝邻近（上移 12px），全程不动；上膝绕髋打开 ~38°
+  // 左腿（上腿，动）：双脚挨紧不动——上踝/上脚与下踝邻近（上移 12px），全程不动；上膝绕髋打开 ~46°
   const TH = 92;
   const a0 = 0;
-  const a1 = -38 * Math.PI/180;
+  const a1 = -46 * Math.PI/180;
   const ang = a0 + (a1 - a0) * p;
   const tKnee = {x: hip.x + TH*Math.cos(ang), y: hip.y + TH*Math.sin(ang)};
   const tAnkle = {x: bAnkle.x, y: bAnkle.y - 12};
@@ -1257,7 +1257,7 @@ function renderClamshell(p) {
   limbChain([{x:shoulder.x+2,y:shoulder.y-30},{x:shoulder.x+150,y:shoulder.y-30}],[24,18],PAL.skin,{halo:true});
   handMitten({x:shoulder.x+118,y:shoulder.y-30},{x:shoulder.x+150,y:shoulder.y-30},13,PAL.skin,true);
 
-  // 左腿（上腿）：小腿连到挨紧的固定上踝（在后）→ 大腿盖小腿根（前）；打开角 38° 内小腿拉长可控
+  // 左腿（上腿）：小腿连到挨紧的固定上踝（在后）→ 大腿盖小腿根（前）；打开角 46° 内小腿拉长明显（双脚挨紧的固有取舍）
   if (p > 0.03) {
     ctx.save(); ctx.strokeStyle='rgba(13,148,136,.45)'; ctx.lineWidth=2.5; ctx.setLineDash([6,6]);
     ctx.beginPath(); ctx.arc(hip.x, hip.y, TH, a0, ang, true); ctx.stroke(); ctx.restore();
